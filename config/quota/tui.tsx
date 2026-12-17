@@ -123,7 +123,7 @@ function Quota({ context, sessionID }: { context: Plugin.Context; sessionID: str
       stop?.()
       setRows(data)
       setMessage(status)
-      timer = setTimeout(refresh, status === login ? 60000 : 300000)
+      timer = setTimeout(refresh, 30000)
     }
     child.on("error", () => finish(unavailable))
     child.stdin.on("error", () => finish(unavailable))
@@ -154,11 +154,15 @@ function Quota({ context, sessionID }: { context: Plugin.Context; sessionID: str
   const offFailed = context.data.on("session.execution.failed", (e) => {
     if (e.data.sessionID === sessionID) refresh()
   })
+  const offInterrupted = context.data.on("session.execution.interrupted", (e) => {
+    if (e.data.sessionID === sessionID) refresh()
+  })
   onMount(refresh)
   onCleanup(() => {
     alive = false
     offSucceeded()
     offFailed()
+    offInterrupted()
     clearTimeout(timer)
     stop?.()
   })
