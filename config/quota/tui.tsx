@@ -33,9 +33,10 @@ function codexRow(w: Window, index: number): Row {
   }
 }
 
-function Bars({ rows, theme }: { rows: Row[]; theme: Plugin.Context["theme"] }) {
+function Bars(props: { rows: Row[]; theme: Plugin.Context["theme"] }) {
+  const theme = props.theme
   return (
-    <For each={rows}>
+    <For each={props.rows}>
       {(r) => {
         const color = () => r.level === "bad" ? theme.text.feedback.error.base :
           r.level === "warn" ? theme.text.feedback.warning.base : theme.text.feedback.success.base
