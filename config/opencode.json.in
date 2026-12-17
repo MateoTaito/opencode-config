@@ -1,0 +1,23 @@
+{
+  "mcp": {
+    "servers": {
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp",
+        "enabled": true,
+        "oauth": {}
+      },
+      "blender": {
+        "type": "local",
+        "command": [
+          "@HOME@/.local/bin/blender-mcp"
+        ],
+        "environment": {
+          "BLENDER_MCP_HOST": "localhost",
+          "BLENDER_MCP_PORT": "9876",
+          "BLENDER_PATH": "@HOME@/.local/bin/blender"
+        }
+      }
+    }
+  }
+}

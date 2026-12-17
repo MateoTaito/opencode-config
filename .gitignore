@@ -1,0 +1,7 @@
+*.bak
+*.bak.*
+service.json
+.env
+.env.*
+*.log
+node_modules/

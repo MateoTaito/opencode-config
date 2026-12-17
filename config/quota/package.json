@@ -1,0 +1,5 @@
+{
+  "name": "local-codex-quota",
+  "type": "module",
+  "exports": { "./tui": "./tui.tsx" }
+}
